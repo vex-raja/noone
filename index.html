@@ -2424,8 +2424,17 @@
     }
 
 
-// ── COUNTDOWN ── 2h 30min from page load ──
-const matchDate = new Date(Date.now() + (2 * 60 * 60 * 1000) + (30 * 60 * 1000));
+// ── COUNTDOWN ── 18h 46min — persists across reloads via localStorage ──
+// On very first visit, store the target timestamp. On subsequent visits, reuse it.
+const COUNTDOWN_KEY = 'raja_match_target';
+const DURATION_MS   = (18 * 60 * 60 * 1000) + (46 * 60 * 1000); // 18h 46min
+
+let storedTarget = localStorage.getItem(COUNTDOWN_KEY);
+if (!storedTarget) {
+  storedTarget = String(Date.now() + DURATION_MS);
+  localStorage.setItem(COUNTDOWN_KEY, storedTarget);
+}
+const matchDate = new Date(parseInt(storedTarget, 10));
 
 function setEl(id, val) {
   const el = document.getElementById(id);
